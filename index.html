@@ -287,6 +287,32 @@
     }
     if (location.protocol === 'file:') { showFallback(); return; }
     if (!launch) return;
+
+    var warmed = false;
+    function warmDemo() {
+      if (warmed) return;
+      warmed = true;
+      [
+        './static/g1-demo/assets/lightmapped.f0219714f953.glb.gz',
+        './static/g1-demo/assets/room-lighting-2048.webp'
+      ].forEach(function (url) {
+        fetch(url, { cache: 'force-cache' }).catch(function () {});
+      });
+    }
+    launch.addEventListener('pointerenter', warmDemo, { once: true });
+    launch.addEventListener('focus', warmDemo, { once: true });
+    launch.addEventListener('touchstart', warmDemo, { once: true, passive: true });
+    if ('IntersectionObserver' in window) {
+      var demoSection = document.querySelector('.g1-embed');
+      var warmObserver = new IntersectionObserver(function (entries) {
+        if (entries.some(function (entry) { return entry.isIntersecting; })) {
+          warmDemo();
+          warmObserver.disconnect();
+        }
+      }, { rootMargin: '100% 0px' });
+      if (demoSection) warmObserver.observe(demoSection);
+    }
+
     launch.addEventListener('click', function () {
       var embed = document.querySelector('.g1-embed');
       if (!embed) return;

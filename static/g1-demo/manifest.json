@@ -69,7 +69,7 @@
   "version": "reference-room-v2",
   "colorLut": "assets/video-agx.a5f8c7e38c54.png",
   "staticLighting": {
-    "file": "assets/room-lighting.82db61d4f506.webp",
+    "file": "assets/room-lighting-2048.webp",
     "encoding": "normalized-combined-rgbm8-reference-v2",
     "range": 8,
     "size": 4096,
