@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>InterWeave</title>
+  <defs>
+    <linearGradient id="weave" x1="10" y1="22" x2="54" y2="42" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#326b80"/>
+      <stop offset="1" stop-color="#805d80"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#edf3f6"/>
+  <path d="M10 32C10 17 23 18 32 32S54 47 54 32 41 17 32 32 10 47 10 32Z" fill="none" stroke="url(#weave)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26 40C30 35 34 29 38 24" fill="none" stroke="#edf3f6" stroke-width="11"/>
+  <path d="M26 40C30 35 34 29 38 24" fill="none" stroke="url(#weave)" stroke-width="7"/>
+</svg>

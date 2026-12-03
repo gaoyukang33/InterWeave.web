@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>InterWeave: Bring Human–Object Interactions into 3D Scenes via Hierarchical Motion and Contact Generation</title>
+    <meta name="description"
+        content="InterWeave is a data and generation framework for full-body human-object-scene interaction synthesis with articulated hands in indoor scenes.">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="color-scheme" content="only light">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="InterWeave: Bring Human–Object Interactions into 3D Scenes via Hierarchical Motion and Contact Generation">
+    <meta property="og:description"
+        content="A data and generation framework for full-body human-object-scene interaction synthesis with articulated hands in indoor scenes.">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="./static/images/favicon.svg" type="image/svg+xml">
+    <link rel="preload" as="font" type="font/woff2" href="./static/fonts/inter-latin.woff2" crossorigin>
+    <link rel="stylesheet" href="./static/css/style.css?v=highlight-2">
+
+    <script defer src="./static/js/data.js?v=highlight-2"></script>
+    <script defer src="./static/js/comparisons.js?v=highlight-2"></script>
+    <script defer src="./static/js/main.js?v=highlight-2"></script>
+</head>
+
+<body>
+    <!-- Top navigation: slides in once the hero has scrolled out of view. -->
+    <nav class="navbar" aria-label="Sections">
+        <div class="navbar-inner">
+            <a class="navbar-brand interweave-word" href="#top" aria-label="InterWeave"><span>I</span><span>n</span><span>t</span><span>e</span><span>r</span><span>W</span><span>e</span><span>a</span><span>v</span><span>e</span></a>
+            <div class="navbar-links">
+                <a href="#abstract">Abstract</a>
+                <a href="#dataset">Dataset</a>
+                <a href="#method">Method</a>
+                <a href="#comparisons">Comparisons</a>
+                <a href="#interactive">Demo</a>
+                <a href="#bibtex">BibTeX</a>
+            </div>
+        </div>
+        <div class="navbar-progress" aria-hidden="true"><span id="progress-bar"></span></div>
+    </nav>
+
+    <header class="hero" id="top">
+        <h1 class="title" aria-label="InterWeave: Bring Human–Object Interactions into 3D Scenes via Hierarchical Motion and Contact Generation">
+            <span class="title-name interweave-word" aria-hidden="true"><span>I</span><span>n</span><span>t</span><span>e</span><span>r</span><span>W</span><span>e</span><span>a</span><span>v</span><span>e</span></span><span class="title-rest">Bring <span class="title-term">Human–Object</span> Interactions into 3D Scenes via<br class="title-break"> Hierarchical Motion and Contact Generation</span>
+        </h1>
+
+        <p class="authors">
+            <span class="author"><a href="https://scholar.google.com/citations?user=nU0FaU8AAAAJ&hl=zh-CN" target="_blank" rel="noopener">Yukang Gao</a><sup>1,2</sup></span>
+            <span class="author"><a href="https://cybercal.github.io/" target="_blank" rel="noopener">Xingyu Chen</a><sup>1,2</sup></span>
+            <span class="author"><a href="https://scholar.google.com/citations?user=CPakAgoAAAAJ&hl=zh-CN" target="_blank" rel="noopener">Yi Gu</a><sup>1,2</sup></span>
+            <span class="author"><a href="https://scholar.google.com/citations?hl=zh-CN&user=oHzmOiQAAAAJ" target="_blank" rel="noopener">Hanyang Cao</a><sup>1,2</sup></span>
+            <span class="author"><a href="https://scholar.google.com/citations?hl=zh-CN&user=mj9KoYkAAAAJ" target="_blank" rel="noopener">Yangchen Zhou</a><sup>1,2</sup></span>
+            <span class="author-break" aria-hidden="true"></span>
+            <span class="author">Fanghai Zhang<sup>1</sup></span>
+            <span class="author"><a href="https://scholar.google.com/citations?user=Mu__bJEAAAAJ&hl=zh-CN" target="_blank" rel="noopener">Renjing Xu</a><sup>1&#8239;<span class="star-mark">*</span></sup></span>
+            <span class="author"><a href="https://leihan.org/" target="_blank" rel="noopener">Lei Han</a><sup>2&#8239;<span class="star-mark">*</span></sup></span>
+        </p>
+        <p class="affiliations">
+            <span><sup>1</sup>HKUST(GZ)</span>
+            <span><sup>2</sup>Noitom Robotics</span>
+        </p>
+        <p class="note">
+            <span class="note-item"><span class="note-star"><span class="star-mark">*</span></span>Corresponding authors</span>
+        </p>
+
+        <div class="links">
+            <span class="button" aria-disabled="true" title="Paper PDF coming soon">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7l-4-4Zm0 0v4h4M9 13h6M9 17h6" /></svg>
+                Paper
+            </span>
+            <span class="button" aria-disabled="true" title="Link coming soon">
+                <svg class="icon icon-fill" aria-hidden="true" viewBox="0 0 24 24"><path d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"/></svg>
+                arXiv
+            </span>
+            <span class="button" aria-disabled="true" title="Link coming soon">
+                <svg class="icon icon-fill" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                Code
+            </span>
+            <a class="button" href="#bibtex">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h4v4c0 3-2 5-4 6m8-10h4v4c0 3-2 5-4 6" /></svg>
+                BibTeX
+            </a>
+        </div>
+    </header>
+
+    <section class="teaser" aria-label="Teaser">
+        <figure class="wide">
+            <div class="media teaser-media">
+                <video id="teaser-video" muted loop playsinline preload="none" disablepictureinpicture
+                    width="1920" height="1080"></video>
+            </div>
+            <figcaption>Interactions generated by InterWeave, showing people interacting with objects across diverse indoor scenes.</figcaption>
+        </figure>
+    </section>
+
+    <main>
+        <section id="abstract" class="section section-tinted">
+            <div class="narrow prose">
+                <p class="eyebrow">Abstract</p>
+                <p>
+                    Generating human-object-scene interactions (HOSI) requires coordinating scene-scale navigation
+                    and object transport with fine-grained hand-object contact. Existing human-object interaction
+                    (HOI) datasets capture detailed human-object motions without scene geometry, whereas human-scene
+                    interaction (HSI) datasets lack articulated object manipulation, leaving paired supervision for
+                    both capabilities scarce. We present <strong>InterWeave</strong>, a data and generation framework
+                    for full-body HOSI synthesis with articulated hands in indoor scenes. InterWeave voxelizes HOI
+                    swept volumes on a metric grid shared with indoor scenes to enable geometry-aware scene grounding
+                    and continuous collision verification, yielding 24 hours of motion (13,910 sequences) across 54
+                    scenes. Building on this data, InterWeave decomposes generation across scene and contact scales. A
+                    global-to-local diffusion model first generates scene-compatible human and object trajectories
+                    together with body articulation from dynamic voxel observations. Given this coarse rollout, an
+                    object-centric refiner preserves the established scene-level motion and jointly denoises only
+                    contact-related articulation and a dense hand–surface relation field, using persistent surface
+                    anchors to suppress contact drift over time. Experiments show that InterWeave consistently
+                    outperforms prior methods on HOSI generation and transfers well to unseen scenes.
+                </p>
+            </div>
+        </section>
+
+        <section id="dataset" class="section">
+            <div class="narrow prose">
+                <h2><span class="interweave-word" role="img" aria-label="InterWeave"><span>I</span><span>n</span><span>t</span><span>e</span><span>r</span><span>W</span><span>e</span><span>a</span><span>v</span><span>e</span></span> Dataset</h2>
+            </div>
+
+            <div class="wide dataset-overview" id="idea">
+                <figure class="compose" id="compose" aria-label="Explore how HOI motion is grounded in a 3D scene">
+                    <div class="compose-grid">
+                        <div class="idea-intro">
+                            <h3>From HOI Motion to <span>3D Scenes</span></h3>
+                        <p class="construction-description">InterWeave grounds human–object motions in compatible indoor scenes through swept-volume voxelization and collision verification. This preserves the original interaction while introducing diverse scene contexts.</p>
+                        </div>
+                        <figure class="dataset-construction-figure" id="dataset-construction">
+                            <a href="./static/files/interweave-dataset.pdf" target="_blank" rel="noopener" aria-label="View the full-size dataset construction figure">
+                                <img width="2200" height="1888" decoding="async" src="./static/images/interweave-dataset.webp" alt="InterWeave dataset construction: an HOI motion is voxelized into swept human and object occupancy, then placed in compatible indoor scenes through scene-aware augmentation." loading="lazy">
+                            </a>
+                            <figcaption>
+                                <span>Dataset Construction</span>
+                            </figcaption>
+                        </figure>
+                        <div class="idea-spotlight">
+                            <div class="idea-view-switcher" role="group" aria-label="Choose preview">
+                                <button type="button" data-view="mirror_to" aria-controls="idea-main-preview" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6Z"/></svg><span>HOI Motion</span></button>
+                                <button type="button" data-view="target" aria-controls="idea-main-preview" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 7 4v8l-7 4-7-4V6Zm-7 4 7 4 7-4M10 10v8"/></svg><span>3D Scene</span></button>
+                                <button type="button" data-view="composed" aria-controls="idea-main-preview" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 8 4-8 4-8-4Zm-8 8 8 4 8-4M2 14l8 4 8-4"/></svg><span>HOSI Motion</span></button>
+                            </div>
+                            <div class="node node-composed" id="idea-main-preview" data-node="composed" data-role="compose"></div>
+                        </div>
+                    </div>
+                </figure>
+            </div>
+
+            <dl class="stats" aria-label="InterWeave dataset statistics">
+                <div><dt><span data-count="13910" data-separator=",">13,910</span></dt><dd>HOSI Sequences</dd></div>
+                <div><dt><span data-count="24">24</span><small>h</small></dt><dd>Of Motion</dd></div>
+                <div title="2,590,526 motion frames"><dt><span data-count="2.590526" data-decimals="2" data-suffix="M">2.59M</span></dt><dd>Motion Frames</dd></div>
+                <div><dt><span data-count="54">54</span></dt><dd>Indoor Scenes</dd></div>
+                <div><dt><span data-count="13">13</span></dt><dd>Object Categories</dd></div>
+                <div><dt><span data-count="3584" data-separator=",">3,584</span></dt><dd>Source HOI Motions</dd></div>
+            </dl>
+
+            <div class="wide dataset-examples">
+                <h3 class="sub" id="dataset-examples">Dataset Examples</h3>
+                <div class="carousel" id="dataset-example-gallery"></div>
+            </div>
+
+        </section>
+
+        <section id="method" class="section">
+            <div class="narrow prose">
+                <h2><span class="interweave-word" role="img" aria-label="InterWeave"><span>I</span><span>n</span><span>t</span><span>e</span><span>r</span><span>W</span><span>e</span><span>a</span><span>v</span><span>e</span></span> Generation</h2>
+                <h3 class="sub">From Scene Level to Contact Level</h3>
+                <p class="generation-description">
+                    Given a <strong class="method-highlight condition">text instruction</strong>, <strong class="method-highlight condition">scene geometry</strong>, <strong class="method-highlight condition">object geometry</strong>, and <strong class="method-highlight condition">target locations</strong>, InterWeave
+                    generates interactions between people and objects in 3D scenes.
+                    At the <strong class="method-highlight scene level">scene level</strong>, it generates <strong class="method-highlight scene">coordinated human and object motion</strong>
+                    that follows the instruction and fits the surrounding scene.
+                    At the <strong class="method-highlight contact level">contact level</strong>, it focuses on <strong class="method-highlight contact">detailed interactions between hands and objects</strong>,
+                    refining how the hands grasp and manipulate objects throughout the motion.
+                </p>
+            </div>
+
+            <div class="wide">
+                <figure class="figure figure-tight">
+                    <img width="4113" height="1625" decoding="async" src="./static/images/interweave-pipeline.webp" alt="The InterWeave pipeline: condition encoding supplies goals, text, objects, and scenes to global and local transformers for coarse HOSI generation, followed by hand-object relation modeling and part-wise denoising for refined HOSI motion." loading="lazy">
+                </figure>
+
+            </div>
+
+            <section id="comparisons" class="subsection comparison-preview">
+                <div class="narrow prose">
+                    <h3 class="sub">Comparison with Baselines</h3>
+                    <p>
+                        Qualitative comparison against five baselines on the same
+                        <strong class="cond cond-prompt">prompt,</strong>
+                        <strong class="cond cond-scene">scene,</strong> and
+                        <strong class="cond cond-objects">objects.</strong>
+                    </p>
+                </div>
+                <div class="wide">
+                    <div class="carousel" id="compare-gallery"></div>
+                </div>
+            </section>
+        </section>
+
+        <section id="interactive" class="subsection demo-section">
+            <div class="narrow prose">
+                <h3 class="sub">InterWeave for Humanoid Retargeting</h3>
+                <p>
+                    We retarget the generated HOSI sequences onto a Unitree G1 humanoid with
+                    BrainCo hands via <strong class="iw-key">Unified Motion Retargeting (UMR)</strong>.
+                    The resulting trajectories preserve
+                    <strong class="iw-cap cap-scene">scene-aware navigation</strong>,
+                    <strong class="iw-cap cap-object">coordinated object transport</strong>, and
+                    <strong class="iw-cap cap-hand">bimanual grasping</strong>.
+                    Drag to orbit, scroll to zoom, and use the timeline to switch motions.
+                </p>
+            </div>
+            <div class="wide">
+                <div class="g1-embed">
+                    <div class="g1-launch">
+                        <button type="button" id="g1-launch">
+                            <span class="g1-play" aria-hidden="true">▶</span>
+                            <span class="g1-launch-text">
+                                <strong>Click to explore the interactive 3D scene</strong>
+                            </span>
+                        </button>
+                    </div>
+                    <div class="g1-fallback" hidden>
+                        <p><strong>The 3D demo needs a local web server.</strong><br>
+                            From the package root, run <code>python3 start.py</code>, then open<br>
+                            <code>http://127.0.0.1:8765/demonstration_page/index.html</code>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="bibtex" class="section">
+            <div class="narrow prose">
+                <p class="eyebrow">Citation</p>
+                <h2>BibTeX</h2>
+                <div class="code-block">
+                    <button class="button small copy" id="copy-bibtex">
+                        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a1 1 0 0 1 1-1h9" /></svg>
+                        <span aria-live="polite">Copy</span>
+                    </button>
+                    <pre><code id="bibtex-code"><span class="bib-type">@misc</span>{<span class="bib-key">gao2027interweave</span>,
+  <span class="bib-field">author</span> = {Gao, Yukang and Chen, Xingyu and Gu, Yi and Cao, Hanyang and Zhou, Yangchen and Zhang, Fanghai and Xu, Renjing and Han, Lei},
+  <span class="bib-field">title</span>  = {InterWeave: Bring Human--Object Interactions into 3D Scenes via Hierarchical Motion and Contact Generation},
+  <span class="bib-field">year</span>   = {2027},
+  <span class="bib-field">note</span>   = {Under review}
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+<script>
+  (function () {
+    var launch = document.getElementById('g1-launch');
+    var fallback = document.querySelector('.g1-fallback');
+    function showFallback() {
+      var poster = document.querySelector('.g1-poster');
+      var gate = document.querySelector('.g1-launch');
+      if (poster) poster.hidden = true;
+      if (gate) gate.hidden = true;
+      if (fallback) fallback.hidden = false;
+    }
+    if (location.protocol === 'file:') { showFallback(); return; }
+    if (!launch) return;
+    launch.addEventListener('click', function () {
+      var embed = document.querySelector('.g1-embed');
+      if (!embed) return;
+      var frame = document.createElement('iframe');
+      frame.src = './static/g1-demo/index.html?v=10';
+      frame.title = 'G1 Motion Room interactive 3D demo';
+      frame.allow = 'fullscreen';
+      embed.replaceChildren(frame);
+    });
+  })();
+</script>
+</body>
+
+</html>

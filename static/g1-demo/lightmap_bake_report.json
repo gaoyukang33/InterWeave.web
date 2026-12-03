@@ -1,0 +1,27 @@
+{
+  "static_source_meshes": 299,
+  "static_atlases": 1,
+  "atlas_size": 4096,
+  "samples": 128,
+  "area_lights": 3,
+  "dynamic_meshes": 210,
+  "baked_robot_shadows": false,
+  "max_linear_radiance": 349.0,
+  "rgbm_clipped_fraction": 0.11289209127426147,
+  "seconds": 31.242273569107056,
+  "raw_glb_bytes": 27365660,
+  "reference_blend": "/home/lenovo/下载/HSSD_坐姿_最终_椅子连接_移位_干净版.blend",
+  "bake_type": "COMBINED",
+  "reference_settings": {
+    "view_transform": "AgX",
+    "look": "AgX - Medium High Contrast",
+    "exposure": -0.05000000074505806,
+    "gamma": 1.0,
+    "use_curve_mapping": false,
+    "view_settings": null
+  },
+  "material_objects_from_reference": 486,
+  "lighting_normalized_by_albedo": true,
+  "lighting_floor": 0.4,
+  "full_bake_seconds": 215.80139803886414
+}

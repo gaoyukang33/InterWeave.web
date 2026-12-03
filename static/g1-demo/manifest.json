@@ -1,0 +1,80 @@
+{
+  "fps": 30,
+  "bodies": 73,
+  "body_transform_layout": "position xyz then quaternion wxyz",
+  "montage_frames": 2174,
+  "sequences": [
+    {
+      "id": "02_clothes_stand",
+      "title": "Clothes stand",
+      "motion_id": 1,
+      "native": {
+        "file": "assets/02_clothes_stand_native.3b622916571a.q16.gz",
+        "frames": 420,
+        "stride": 519,
+        "bytes": 102217,
+        "encoding": "q16-delta-v1"
+      },
+      "montage": {
+        "file": "assets/02_clothes_stand_montage.013d11a5365f.q16.gz",
+        "frames": 2174,
+        "stride": 519,
+        "bytes": 402692,
+        "encoding": "q16-delta-v1"
+      },
+      "source_frames": 420
+    },
+    {
+      "id": "03_plastic_box",
+      "title": "Plastic box",
+      "motion_id": 5,
+      "native": {
+        "file": "assets/03_plastic_box_native.8eb606e12679.q16.gz",
+        "frames": 231,
+        "stride": 519,
+        "bytes": 57842,
+        "encoding": "q16-delta-v1"
+      },
+      "montage": {
+        "file": "assets/03_plastic_box_montage.319ca75c7ef5.q16.gz",
+        "frames": 2174,
+        "stride": 519,
+        "bytes": 460779,
+        "encoding": "q16-delta-v1"
+      },
+      "source_frames": 231
+    },
+    {
+      "id": "04_broom",
+      "title": "Broom",
+      "motion_id": 9,
+      "native": {
+        "file": "assets/04_broom_native.989aafd2dd73.q16.gz",
+        "frames": 282,
+        "stride": 519,
+        "bytes": 75245,
+        "encoding": "q16-delta-v1"
+      },
+      "montage": {
+        "file": "assets/04_broom_montage.88f0ea07f2e8.q16.gz",
+        "frames": 2174,
+        "stride": 519,
+        "bytes": 246195,
+        "encoding": "q16-delta-v1"
+      },
+      "source_frames": 282
+    }
+  ],
+  "scene": "assets/lightmapped.f0219714f953.glb.gz",
+  "version": "reference-room-v2",
+  "colorLut": "assets/video-agx.a5f8c7e38c54.png",
+  "staticLighting": {
+    "file": "assets/room-lighting.82db61d4f506.webp",
+    "encoding": "normalized-combined-rgbm8-reference-v2",
+    "range": 8,
+    "size": 4096,
+    "source": "Blender Cycles Combined / user reference scene / 128 samples",
+    "dynamicShadows": "realtime",
+    "referenceBlend": "HSSD_坐姿_最终_椅子连接_移位_干净版.blend"
+  }
+}

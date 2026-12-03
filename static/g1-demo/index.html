@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Motion Room · G1 × BrainCo</title>
+<link rel="stylesheet" href="style.css?v=8">
+</head>
+<body>
+<main>
+<section id="viewer" aria-label="G1 interactive 3D scene">
+  <div id="canvas-wrap"></div>
+  <div class="scene-label"><span class="live-dot"></span><span id="scene-title">All three motions</span><span class="small-label" id="scene-detail">Full scene timeline</span></div>
+  <div class="view-tools">
+    <button id="quality" aria-pressed="true" title="Toggle render quality">Quality <span>Auto</span></button>
+    <button id="room" aria-pressed="true" title="Show or hide the room">Room <span>On</span></button>
+    <button id="reset" title="Reset the camera">↗ Reset view</button>
+    <button id="fullscreen" title="Fullscreen">⛶</button>
+  </div>
+  <div class="orbit-hint">Drag to orbit <b>·</b> Scroll to zoom <b>·</b> Right-drag to pan</div>
+  <div id="loading">
+    <div class="loading-ring"></div>
+    <strong id="loading-title">Loading interactive scene</strong>
+    <span id="loading-detail">Preparing motion sources and robot models…</span>
+    <div class="load-track"><i id="load-bar"></i></div>
+  </div>
+  <div id="error" hidden></div>
+  <div class="control-panel">
+    <div class="selection">
+      <div class="tabs" role="group" aria-label="Choose a motion">
+        <button data-motion="all" class="active" aria-pressed="true">All motions</button>
+        <button data-motion="02_clothes_stand" aria-pressed="false">Clothes stand <small>14.0s</small></button>
+        <button data-motion="03_plastic_box" aria-pressed="false">Plastic box <small>7.7s</small></button>
+        <button data-motion="04_broom" aria-pressed="false">Broom <small>9.4s</small></button>
+      </div>
+      <span class="model-tag">G1 + BrainCo hands</span>
+    </div>
+    <div class="transport">
+      <button id="play" aria-label="Pause" title="Play or pause (Space)">❚❚</button>
+      <span id="time">00:00.0</span>
+      <input id="timeline" aria-label="Motion timeline" type="range" min="0" max="2173" value="0" step="1">
+      <span id="duration">01:12.5</span>
+      <select id="speed" aria-label="Playback speed">
+        <option value="0.25">0.25×</option>
+        <option value="0.5">0.5×</option>
+        <option value="1" selected>1×</option>
+        <option value="1.5">1.5×</option>
+      </select>
+      <button id="loop" class="enabled" aria-pressed="true" title="Loop playback">↻</button>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="vendor/three.min.js?v=3"></script>
+<script src="vendor/OrbitControls.js?v=3"></script>
+<script src="vendor/DRACOLoader.js?v=3"></script>
+<script src="vendor/GLTFLoader.js?v=3"></script>
+<script src="vendor/RoomEnvironment.js?v=3"></script>
+<script src="vendor/Pass.js?v=3"></script>
+<script src="vendor/CopyShader.js?v=3"></script>
+<script src="vendor/GammaCorrectionShader.js?v=3"></script>
+<script src="vendor/SSAOShader.js?v=3"></script>
+<script src="vendor/SimplexNoise.js?v=3"></script>
+<script src="vendor/EffectComposer.js?v=3"></script>
+<script src="vendor/ShaderPass.js?v=3"></script>
+<script src="vendor/RenderPass.js?v=3"></script>
+<script src="vendor/SSAOPass.js?v=3"></script>
+<script src="viewer.js?v=reference-room-en2"></script>
+</body>
+</html>
