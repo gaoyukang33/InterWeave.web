@@ -634,7 +634,7 @@ window.INTERWEAVE_DATA = {
   ]
  },
  "teaser": {
-  "poster": "static/videos/teaser/scene-loop-20261202.webp",
+  "poster": "static/videos/teaser/scene-loop-20261202-first.webp",
   "src": "static/videos/teaser/scene-loop-20261202.mp4",
   "medium": {
    "src": "static/videos/teaser/scene-loop-20261202.mp4"
